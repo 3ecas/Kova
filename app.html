@@ -75,6 +75,8 @@
 
     <div class="card">
       <div class="card-h"><h2>Invoice details</h2></div>
+      <div class="field"><label for="f-doctitle">Document type</label>
+        <select class="input" id="f-doctitle" data-bind="docTitle"><option>Invoice</option><option>Tax Invoice</option><option>Proforma Invoice</option></select></div>
       <div class="grid2">
         <div class="field"><label for="f-number">Invoice number</label><input class="input" id="f-number" data-bind="number"></div>
         <div class="field"><label for="f-currency">Currency</label><select class="input" id="f-currency" data-bind="currency"></select></div>
@@ -132,6 +134,7 @@
 <script src="vendor/html2pdf.bundle.min.js" defer></script>
 <script src="assets/license.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/presets.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

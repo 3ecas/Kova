@@ -41,7 +41,7 @@
   function blankInvoice() {
     const issue = today();
     return {
-      id: uid(), number: nextNumber(), issueDate: issue, dueDate: addDays(issue, 14), reference: "",
+      id: uid(), docTitle: "Invoice", number: nextNumber(), issueDate: issue, dueDate: addDays(issue, 14), reference: "",
       currency: load(K.settings, {}).currency || guessCurrency(),
       from: load(K.biz, { name: "", email: "", phone: "", address: "", taxId: "", logo: "" }),
       to: { name: "", email: "", address: "" },
@@ -53,6 +53,7 @@
 
   let inv = load(K.draft, null) || blankInvoice();
   if (!inv.items || !inv.items.length) inv.items = [{ id: uid(), desc: "", qty: 1, rate: "" }];
+  if (!inv.docTitle) inv.docTitle = "Invoice";
   let settings = load(K.settings, { color: COLOURS[0] });
   let pro = L.isPro();
 
@@ -184,7 +185,7 @@
           ${inv.from.taxId ? `<div class="inv-muted">Tax ID: ${esc(inv.from.taxId)}</div>` : ""}
         </div>
         <div class="inv-title">
-          <h1>INVOICE</h1>
+          <h1>${esc((inv.docTitle || "Invoice").toUpperCase())}</h1>
           <dl class="inv-meta">
             <dt>Invoice no.</dt><dd>${esc(inv.number)}</dd>
             <dt>Issued</dt><dd>${fmtDate(inv.issueDate)}</dd>
@@ -260,7 +261,7 @@
       clone.style.setProperty("--accent", $("#sheet").style.getPropertyValue("--accent"));
       host.appendChild(clone); document.body.appendChild(host);
       const safe = s => String(s || "").replace(/[^\w\-]+/g, "_").replace(/^_+|_+$/g, "");
-      const name = ["Invoice", safe(inv.number), safe(inv.to.name)].filter(Boolean).join("-") + ".pdf";
+      const name = [safe(inv.docTitle || "Invoice"), safe(inv.number), safe(inv.to.name)].filter(Boolean).join("-") + ".pdf";
       await window.html2pdf().set({
         margin: [8, 0, 8, 0], filename: name,
         image: { type: "jpeg", quality: 0.96 },
@@ -409,7 +410,28 @@
   let tt;
   function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
 
+  // ---------- template presets (from /templates pages: app.html?preset=slug) ----------
+  function applyPreset() {
+    const slug = new URLSearchParams(location.search).get("preset");
+    const P = slug && (window.KOVA_PRESETS || {})[slug];
+    if (!P) return;
+    history.replaceState(null, "", location.pathname);
+    const isEmpty = !inv.to.name && !inv.items.some(it => it.desc || num(it.rate));
+    if (!isEmpty) {
+      if (!confirm(`Start a new invoice from the "${P.name}" template?\nYour current draft will be replaced.`)) return;
+      if (pro) upsertHistory();
+      inv = blankInvoice();
+    }
+    if (P.currency) { inv.currency = P.currency; }
+    ["docTitle", "taxLabel", "taxRate", "notes", "payment"].forEach(k => { if (P[k] != null) inv[k] = P[k]; });
+    if (P.dueDays != null) inv.dueDate = addDays(inv.issueDate, P.dueDays);
+    if (P.items) inv.items = P.items.map(([desc, qty, rate]) => ({ id: uid(), desc, qty, rate }));
+    save(K.draft, inv);
+    setTimeout(() => toast(`${P.name} template loaded. Edit anything.`), 400);
+  }
+
   // ---------- init ----------
+  applyPreset();
   fillCurrencies(); syncForm(); renderClients(); renderSwatches(); applyPro(); save(K.draft, inv);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPreview);
 })();

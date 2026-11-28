@@ -20,6 +20,17 @@ Static site: plain HTML, CSS and JavaScript. No build step, no server, no databa
 | `robots.txt`, `sitemap.xml` | SEO |
 | `BUSINESS_PLAN.md` | Launch plan, costs, revenue scenarios, traffic strategy |
 
+## Template / SEO pages
+
+The pages under `/templates/` and `/<slug>/` (e.g. `/uk-vat-invoice-template/`) are **generated**. Don't edit their HTML by hand.
+
+- Content lives in `tools/pages.mjs`: one entry per page (title, intro, sections, FAQ, and the editor preset).
+- Run `node tools/build-pages.mjs` to rebuild every page, the templates hub, `assets/presets.js`, `sitemap.xml` and the "Templates" block on the home page.
+- Each page's **Create** button opens `app.html?preset=<slug>`, which pre-fills the editor (currency, tax, document type, sample items).
+- The site URL used in canonical links and the sitemap comes from `brand.siteUrl` in `config.js`.
+
+To add a page: copy an existing entry in `tools/pages.mjs`, change it, run the build, commit.
+
 ## Free vs Pro
 
 - **Free:** unlimited invoices and PDFs, logo, 26 currencies, tax, discounts, autosaved drafts. Shows a small "Made with Kova" footer and an ad (or a "Go Pro" house ad if AdSense isn't set up).
