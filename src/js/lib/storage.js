@@ -3,11 +3,10 @@
 export const KEYS = {
   draft: "kova.draft",          // the invoice being edited
   business: "kova.business",    // "Your business" details, reused on every invoice
-  clients: "kova.clients",      // Pro: saved clients
-  history: "kova.history",      // Pro: past invoices
+  clients: "kova.clients",      // saved clients
+  history: "kova.history",      // past invoices
   settings: "kova.settings",    // brand colour, last currency
   sequence: "kova.nextNumber",  // next invoice number
-  license: "kova.license",      // Pro licence
 };
 
 let onError = () => {};

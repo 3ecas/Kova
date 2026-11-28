@@ -140,7 +140,7 @@ export default [
     ["Is a receipt required by law?",
      "It depends on your country and the type of sale. Many businesses issue receipts for all payments as good practice."],
     ["What's a 'paid invoice'?",
-     "An invoice marked as paid, often with a 'PAID' stamp. Kova Pro adds this automatically when you mark an invoice as paid."],
+     "An invoice marked as paid, often with a 'PAID' stamp. Kova adds this automatically when you mark an invoice as paid in your history."],
   ],
 },
 {

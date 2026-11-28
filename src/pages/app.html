@@ -17,9 +17,6 @@
   <div class="topbar-inner">
     <a class="logo" href="./"><img class="logo-mark" src="img/logo.svg" alt="">Kova</a>
     <div class="actions">
-      <span class="pro-pill" id="proPill" hidden>PRO</span>
-      <button class="icon-btn" id="upgradeBtn" data-open-upgrade>
-        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.6 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg><span class="lbl">Go Pro</span></button>
       <button class="icon-btn" id="historyBtn" title="Invoice history">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="lbl">History</span></button>
       <button class="icon-btn hide-m" id="newBtn" title="Start a new invoice">
@@ -62,11 +59,11 @@
     <div class="card">
       <div class="card-h"><h2>Bill to</h2>
         <div class="card-h-actions">
-          <button class="link-btn" id="saveClientBtn">Save client <span class="badge-pro" data-pro-badge>PRO</span></button>
+          <button class="link-btn" id="saveClientBtn">Save client</button>
         </div>
       </div>
-      <div class="field pro-lock" id="clientPickWrap">
-        <label for="clientPick">Saved clients <span class="badge-pro" data-pro-badge>PRO</span></label>
+      <div class="field" id="clientPickWrap">
+        <label for="clientPick">Saved clients</label>
         <select class="input" id="clientPick"></select>
       </div>
       <div class="field"><label for="f-to-name">Client name</label><input class="input" id="f-to-name" data-bind="to.name" placeholder="Acme Corporation"></div>
@@ -127,20 +124,15 @@
       <div class="field"><label for="f-notes">Notes / terms</label><textarea class="input" id="f-notes" data-bind="notes" rows="2" placeholder="Thank you for your business! Payment due within 14 days."></textarea></div>
     </div>
 
-    <div class="card pro-lock" id="brandCard">
-      <div class="card-h"><h2>Brand colour</h2><span class="badge-pro" data-pro-badge>PRO</span></div>
+    <div class="card" id="brandCard">
+      <div class="card-h"><h2>Brand colour</h2></div>
       <div class="swatches" id="swatches">
         <input type="color" id="customColor" aria-label="Custom colour">
       </div>
     </div>
 
     <div class="ad-slot" id="adSlot" hidden>
-      <div class="house-ad" id="houseAd">
-        <img src="img/logo.svg" width="40" height="40" alt="">
-        <div class="house-ad-text"><b>Remove ads &amp; branding</b><span>Kova Pro: saved clients, history, brand colours.</span></div>
-        <button class="btn btn-primary btn-sm" data-open-upgrade>Go Pro</button>
-      </div>
-      <div class="ad-box" id="adBox" hidden>
+      <div class="ad-box" id="adBox">
         <div class="ad-label">Advertisement</div>
       </div>
     </div>
@@ -157,7 +149,7 @@
   </div>
 </main>
 
-<!-- ============ HISTORY DRAWER (Pro) ============ -->
+<!-- ============ HISTORY DRAWER ============ -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Invoice history">
   <div class="drawer-h"><h3>Invoice history</h3><button class="x icon-btn" id="drawerClose" aria-label="Close">×</button></div>

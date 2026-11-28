@@ -1,4 +1,4 @@
-/* Pro: brand colour swatches. The colour is applied to the invoice via --accent. */
+/* Brand colour swatches. The colour is applied to the invoice via --accent. */
 import { $, $$ } from "../lib/dom.js";
 import { COLOURS, DEFAULT_COLOUR } from "../data/colours.js";
 import { state, saveSettings } from "./state.js";
@@ -31,9 +31,8 @@ export function renderSwatches() {
 }
 
 export function initBrand() {
-  $("#swatches").addEventListener("click", e => { const c = e.target.dataset.c; if (c && state.pro) setColour(c); });
+  $("#swatches").addEventListener("click", e => { const c = e.target.dataset.c; if (c) setColour(c); });
   $("#customColor").addEventListener("input", e => {
-    if (!state.pro) return;
     state.settings.color = e.target.value;
     saveSettings();
     renderPreview();

@@ -1,10 +1,9 @@
-/* Pro: invoice history drawer (open, duplicate, delete, paid/unpaid).
+/* Invoice history drawer (open, duplicate, delete, paid/unpaid).
    Card markup: <template id="tpl-history-item"> in app.html. */
 import { $, setSlots, cloneTemplate } from "../lib/dom.js";
 import { KEYS, load, save } from "../lib/storage.js";
 import { money, formatDate, today, addDays, uid } from "../lib/format.js";
 import { toast } from "../ui/toast.js";
-import { openUpgrade } from "../ui/modals.js";
 import { state, setInvoice, nextNumber, reload, changed } from "./state.js";
 import { calc } from "./calc.js";
 
@@ -98,7 +97,7 @@ function openDrawer() { renderHistory(); $("#drawer").classList.add("open"); $("
 function closeDrawer() { $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); }
 
 export function initHistory() {
-  $("#historyBtn").addEventListener("click", () => (state.pro ? openDrawer() : openUpgrade()));
+  $("#historyBtn").addEventListener("click", openDrawer);
   $("#drawerClose").addEventListener("click", closeDrawer);
   $("#scrim").addEventListener("click", closeDrawer);
   $("#histList").addEventListener("click", onAction);

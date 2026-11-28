@@ -76,7 +76,7 @@ export default [
         </ul>
         <p>In Kova, choose <b>Document type → Receipt</b>. The due date is hidden and the total is labelled "Amount paid".</p>`],
     ["Receipts for invoices that were paid", `
-        <p>If you already sent an invoice, you can send a receipt once it's paid, referencing the invoice number (e.g. "Payment for invoice INV-0042"). With Kova Pro, you can also mark an invoice as <b>Paid</b> in your history, which adds a "PAID" stamp to the PDF.</p>
+        <p>If you already sent an invoice, you can send a receipt once it's paid, referencing the invoice number (e.g. "Payment for invoice INV-0042"). In Kova you can also mark an invoice as <b>Paid</b> in your invoice history, which adds a "PAID" stamp to the PDF.</p>
         <p>Not sure which document you need? Read <a href="../invoice-vs-receipt/">invoice vs. receipt</a>.</p>`],
   ],
   faq: [
@@ -117,7 +117,7 @@ export default [
         </ul>
         <p>In Kova, choose <b>Document type → Quote</b>. The due date becomes "Valid until".</p>`],
     ["From quote to invoice", `
-        <p>When the customer accepts, change the document type to <b>Invoice</b>, update the dates, and send it. With Kova Pro, duplicate the quote from your history so you keep both versions on file.</p>
+        <p>When the customer accepts, change the document type to <b>Invoice</b>, update the dates, and send it. Or duplicate the quote from your invoice history, so you keep both versions on file.</p>
         <p>Not sure whether to send a quote or an estimate? A quote is a <b>fixed price</b>; an <a href="../estimate-template/">estimate</a> is an <b>approximate</b> one.</p>`],
   ],
   faq: [

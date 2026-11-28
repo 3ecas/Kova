@@ -1,39 +1,21 @@
 /* =====================================================================
    KOVA — SITE CONFIGURATION
-   This is the only file you need to edit to launch.
-   It's read twice: by the build (prices, links, email go into the pages)
-   and by the site's JavaScript (checkout, licences, ads, analytics).
+   The only file you need to edit to launch.
+   It's read twice: by the build (site URL, email go into the pages)
+   and by the site's JavaScript (ads, analytics).
    After editing, commit and push: GitHub rebuilds and redeploys the site.
    ===================================================================== */
 const CONFIG = {
   brand: {
     name: "Kova",
     tagline: "Professional invoices in under a minute.",
-    supportEmail: "hello@example.com",        // <-- your support address
+    supportEmail: "hello@example.com",        // <-- your contact address
     siteUrl: "https://3ecas.github.io/Kova/"   // <-- change to your domain later
   },
 
-  pricing: {
-    currencySymbol: "$",
-    monthly: 6,          // Pro monthly price
-    lifetime: 39         // Pro one-time price
-  },
-
-  /* ---- Payments (Lemon Squeezy) ------------------------------------
-     1. Create a store at lemonsqueezy.com
-     2. Create two products: "Kova Pro Monthly" (subscription) and
-        "Kova Pro Lifetime" (single payment). Enable "License keys"
-        on both.
-     3. Paste each product's checkout link below.
-     4. Set licenseMode to "lemonsqueezy" and demoMode to false.     */
-  checkout: {
-    monthlyUrl: "",      // e.g. https://yourstore.lemonsqueezy.com/buy/xxxx
-    lifetimeUrl: ""
-  },
-  licenseMode: "demo",   // "demo" | "lemonsqueezy"
-  demoMode: true,        // true: any key starting with DEMO- unlocks Pro
-
-  /* ---- Ads (Google AdSense) — free users only ---------------------- */
+  /* ---- Ads (Google AdSense) --------------------------------------
+     After AdSense approves the site, set enabled: true and paste your
+     publisher ID and ad slot ID. Until then no ad space is shown.     */
   ads: {
     enabled: false,
     adsenseClient: "",   // e.g. ca-pub-1234567890123456

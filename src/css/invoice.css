@@ -40,8 +40,7 @@
 .inv-sum div { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 .inv-sum .total { margin-top: 6px; padding: 12px 14px; background: var(--accent); color: #fff; border-radius: 8px; font-weight: 800; font-size: 16px; }
 
-/* Notes, footer, paid stamp */
+/* Notes, paid stamp */
 .inv-notes { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; white-space: pre-wrap; }
-.inv-foot { margin-top: auto; padding-top: 28px; text-align: center; font-size: 11px; color: #9aa0b3; }
 .inv-status { position: absolute; top: 30px; right: -6px; font-weight: 800; font-size: 12px; letter-spacing: .12em; padding: 6px 14px; border-radius: 6px 0 0 6px; background: #0f9d6b; color: #fff; }
 .empty-line { color: #b4b9c8; font-style: italic; }

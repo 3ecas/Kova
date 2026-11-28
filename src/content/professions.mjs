@@ -52,7 +52,7 @@ export default [
     ["Can I ask for payment before I finish the work?",
      "Yes. Many freelancers invoice a 30–50% deposit before starting, especially with new clients, then send a final invoice for the balance on delivery."],
     ["Is this freelance invoice template really free?",
-     "Yes. You can create and download unlimited invoices for free without an account. Kova Pro is an optional upgrade that removes branding and adds saved clients and invoice history."],
+     "Yes. You can create and download unlimited invoices for free without an account. Saved clients, invoice history and brand colours are free too, and your invoices never show Kova branding."],
   ],
 },
 {
@@ -82,7 +82,7 @@ export default [
           <li><b>Deposit already paid</b>, if any, so the balance is clear.</li>
           <li>Your payment details and a clear due date.</li>
         </ul>
-        <p>Your invoice is part of your client experience. With Kova you can add your logo, and with Pro, set your own brand colour so it matches the rest of your work.</p>`],
+        <p>Your invoice is part of your client experience. With Kova you can add your logo and set your own brand colour so it matches the rest of your work.</p>`],
     ["Show revisions clearly to avoid disputes", `
         <p>Scope creep is the biggest source of unpaid design hours. List the revision rounds included in the fee as part of the main line ("…+ 2 revision rounds"), then bill extra rounds on a separate line at your agreed rate. Clients rarely dispute extras that were agreed in writing and shown clearly.</p>`],
     ["Usage rights and source files", `
@@ -174,7 +174,7 @@ export default [
     ["Should I charge a deposit for a website?",
      "Yes, it's standard practice. A 30–50% deposit before starting is common, and it filters out clients who aren't committed."],
     ["How do I invoice a monthly maintenance plan?",
-     "Send an invoice with a single line such as 'Website care plan: June 2026' on the same date each month. With Kova Pro you can duplicate last month's invoice in one click."],
+     "Send an invoice with a single line such as 'Website care plan: June 2026' on the same date each month. With Kova you can duplicate last month's invoice from your history in one click."],
     ["Should hosting costs include a markup?",
      "That's your choice. Some developers pass costs on at cost, others add a small management fee. Whatever you do, keep it consistent with your contract."],
   ],
@@ -283,7 +283,7 @@ export default [
           <li><b>Payment details</b> and a short due date (7 days is common).</li>
         </ul>`],
     ["Invoicing regular clients", `
-        <p>For weekly or fortnightly clients, send one invoice at the end of each month listing every visit. Your clients get one payment to make, and you spend less time on admin. With Kova Pro you can save regular clients and duplicate last month's invoice in one click. Then you just change the dates.</p>`],
+        <p>For weekly or fortnightly clients, send one invoice at the end of each month listing every visit. Your clients get one payment to make, and you spend less time on admin. With Kova you can save regular clients and duplicate last month's invoice in one click. Then you just change the dates.</p>`],
   ],
   faq: [
     ["Should I invoice after each clean or monthly?",
@@ -474,7 +474,7 @@ export default [
   },
   sections: [
     ["Invoicing recurring garden maintenance", `
-        <p>For weekly or fortnightly customers, send <b>one invoice per month</b> listing the number of visits ("Lawn mowing, 4 visits in May"). It's less admin for you and one payment for the customer. With Kova Pro, duplicate last month's invoice and just change the dates.</p>`],
+        <p>For weekly or fortnightly customers, send <b>one invoice per month</b> listing the number of visits ("Lawn mowing, 4 visits in May"). It's less admin for you and one payment for the customer. With Kova, duplicate last month's invoice from your history and just change the dates.</p>`],
     ["Landscaping projects", `
         <ul>
           <li>Split <b>labour, plants, materials</b> (soil, gravel, paving) and <b>equipment hire</b> into separate lines.</li>
@@ -739,7 +739,7 @@ export default [
           <li>Share a brief task log or time report with each invoice.</li>
           <li>Invoice retainers on the same date each month.</li>
           <li>Invoice in the client's currency to avoid conversion friction.</li>
-          <li>With Kova Pro, duplicate last month's invoice and save each client's details.</li>
+          <li>In Kova, duplicate last month's invoice and save each client's details.</li>
         </ul>`],
   ],
   faq: [
@@ -786,7 +786,7 @@ export default [
     ["How do I charge for ad management?",
      "Either a flat monthly fee or a percentage of ad spend (often 10–20%). Show it separately from the spend itself."],
     ["Can I reuse last month's invoice?",
-     "With Kova Pro, you can duplicate any past invoice and just update the month."],
+     "Yes. Open your invoice history, duplicate any past invoice and just update the month."],
   ],
 },
 {
@@ -816,15 +816,15 @@ export default [
           <li>The client's <b>PO number</b> in the Reference field.</li>
         </ul>`],
     ["Look like the agency you are", `
-        <p>Your invoice is one of the most-read documents you send. Add your logo, and with Kova Pro, your brand colour and no "Made with Kova" footer. Save each client once and duplicate monthly retainer invoices in one click.</p>`],
+        <p>Your invoice is one of the most-read documents you send. Add your logo and your brand colour. Your invoices carry only your branding, never ours. Save each client once and duplicate monthly retainer invoices in one click.</p>`],
   ],
   faq: [
     ["What payment terms do agencies use?",
      "Net 30 is typical for retainers; some agencies bill retainers in advance and projects 50% upfront."],
     ["Should I mark up third-party costs?",
      "Many agencies add a handling fee (often 10–15%). Whatever you do, agree it in your contract."],
-    ["Can I remove the Kova branding?",
-     "Yes. Kova Pro removes the footer and lets you set your own brand colour."],
+    ["Do my invoices show Kova branding?",
+     "No. Your invoices show only your business, your logo and your brand colour."],
   ],
 },
 {
@@ -903,7 +903,7 @@ export default [
     ["How do I bill several people?",
      "Use the quantity: e.g. 'Bridesmaid makeup × 4' at your per-person rate."],
     ["Can I add my logo and colours?",
-     "Yes. Add your logo for free; Kova Pro adds your own brand colour and removes our footer."],
+     "Yes. Add your logo and pick your own brand colour, all free. Invoices never show Kova branding."],
   ],
 },
 {
@@ -1010,7 +1010,7 @@ export default [
     ["How do I price payroll?",
      "Per employee per pay run is common, so use the quantity column for the number of employees."],
     ["Can I save my regular clients?",
-     "With Kova Pro, save clients and duplicate last month's invoice in one click."],
+     "Yes. Save clients once, then duplicate last month's invoice from your history in one click."],
   ],
 },
 {
@@ -1041,7 +1041,7 @@ export default [
         </ul>
         <p>Clear itemisation reduces "what is this charge?" emails, especially for recurring licences clients forget about.</p>`],
     ["Recurring billing", `
-        <p>Invoice support contracts and licences on the same day each month. With Kova Pro, duplicate last month's invoice, update the user count, and you're done.</p>`],
+        <p>Invoice support contracts and licences on the same day each month. In Kova, duplicate last month's invoice, update the user count, and you're done.</p>`],
   ],
   faq: [
     ["Should I bill per user or per device?",

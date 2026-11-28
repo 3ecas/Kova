@@ -1,13 +1,14 @@
-/* Free tier: Google AdSense if configured, otherwise a "Go Pro" house ad. Pro users see nothing. */
+/* Google AdSense. The ad space only appears once AdSense is enabled in config.js. */
 import CONFIG from "../../config.js";
 import { $ } from "../lib/dom.js";
-import { state } from "./state.js";
 
-let adsenseLoaded = false;
+export function renderAds() {
+  const { enabled, adsenseClient, adsenseSlot } = CONFIG.ads || {};
+  const slot = $("#adSlot");
+  slot.hidden = !(enabled && adsenseClient && adsenseSlot);
+  if (slot.hidden || slot.dataset.loaded) return;
+  slot.dataset.loaded = "1";
 
-function loadAdsense({ adsenseClient, adsenseSlot }) {
-  if (adsenseLoaded) return;
-  adsenseLoaded = true;
   const ins = document.createElement("ins");
   ins.className = "adsbygoogle";
   ins.dataset.adClient = adsenseClient;
@@ -22,13 +23,4 @@ function loadAdsense({ adsenseClient, adsenseSlot }) {
   script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(adsenseClient);
   script.onload = () => { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* ad blocked */ } };
   document.head.appendChild(script);
-}
-
-export function renderAds() {
-  const ads = CONFIG.ads || {};
-  const useAdsense = !!(ads.enabled && ads.adsenseClient && ads.adsenseSlot);
-  $("#adSlot").hidden = state.pro;
-  $("#houseAd").hidden = state.pro || useAdsense;
-  $("#adBox").hidden = state.pro || !useAdsense;
-  if (!state.pro && useAdsense) loadAdsense(ads);
 }

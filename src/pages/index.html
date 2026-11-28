@@ -9,11 +9,12 @@
   "schema": [
     {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kova", "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
      "description": "Free online invoice generator. Create and download professional PDF invoices with no sign-up.",
-     "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"}, {"@type": "Offer", "price": "{{config.pricing.lifetime}}", "priceCurrency": "USD", "name": "Pro Lifetime"}]},
+     "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"}]},
     {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-     {"@type": "Question", "name": "Is Kova really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can create and download unlimited invoices for free, with no account. Pro removes branding and ads and adds saved clients, history and brand colours."}},
+     {"@type": "Question", "name": "Is Kova really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely. Create and download unlimited invoices with no account and no paid plan. Saved clients, invoice history and brand colours are free too. Kova is supported by ads on the website."}},
      {"@type": "Question", "name": "Do I need to create an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Kova works instantly in your browser. Your details are saved on your device so they are ready next time."}},
      {"@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Only in your own browser. Your invoices are never uploaded to our servers."}},
+     {"@type": "Question", "name": "Do my invoices show Kova branding?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your invoices show only your business, your logo and your brand colour."}},
      {"@type": "Question", "name": "Can I add VAT or sales tax?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add a tax rate with your own label (VAT, GST, Sales tax) and an optional discount; totals update instantly."}}
     ]}
   ]
@@ -27,11 +28,11 @@
       <p class="lede">Kova turns your details into a polished, professional PDF invoice in under a minute. Add your logo, taxes and discounts, then download and send.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="app.html">Create your invoice — free {{> icons/arrow-right}}</a>
-        <a class="btn btn-ghost" href="#pricing">See Pro</a>
+        <a class="btn btn-ghost" href="templates/">Browse templates</a>
       </div>
       <div class="hero-meta">
         <span>{{> icons/check}}Unlimited invoices</span>
-        <span>{{> icons/check}}26 currencies</span>
+        <span>{{> icons/check}}No Kova branding</span>
         <span>{{> icons/check}}Private by design</span>
       </div>
     </div>
@@ -76,9 +77,9 @@
     <div class="features">
       <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3>Live preview</h3><p>See exactly what your client sees while you type. No surprises, no reformatting.</p></div>
       <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg></div><h3>One-click PDF</h3><p>Download a crisp, print-ready A4 PDF that looks great on any screen or printer.</p></div>
-      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><h3>Your logo, your brand</h3><p>Upload your logo and (with Pro) set a brand colour that runs through the whole invoice.</p></div>
-      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><h3>26 currencies</h3><p>Bill clients anywhere. Dollars, euros, pounds, rupees, yen and more, correctly formatted.</p></div>
-      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div><h3>Tax &amp; discounts</h3><p>VAT, GST or sales tax with your own label, plus percentage or fixed discounts.</p></div>
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><h3>Your logo, your brand</h3><p>Add your logo and pick a brand colour. Your invoices show only your business, never ours.</p></div>
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><h3>Clients &amp; history</h3><p>Save your regular clients, find past invoices, mark them paid and duplicate them in one click.</p></div>
+      <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div><h3>Tax &amp; 26 currencies</h3><p>VAT, GST or sales tax with your own labels, discounts, and correctly formatted amounts in 26 currencies.</p></div>
       <div class="feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><h3>Private by design</h3><p>Everything stays in your browser. We never see, store or sell your invoices.</p></div>
     </div>
   </div>
@@ -98,62 +99,16 @@
   </div>
 </section>
 
-<section id="pricing">
-  <div class="container">
-    <div class="section-head">
-      <span class="kicker">Pricing</span>
-      <h2>Free to use. Pro when you're ready.</h2>
-      <p>Start free with unlimited invoices. Upgrade to look even more established.</p>
-    </div>
-    <div class="pricing">
-      <div class="plan">
-        <h3>Free</h3>
-        <p class="desc">Everything you need to bill a client today.</p>
-        <div class="price">{{config.pricing.currencySymbol}}0</div>
-        <div class="price-alt">Forever. No card required.</div>
-        <ul>
-          <li>{{> icons/check}}Unlimited invoices &amp; PDF downloads</li>
-          <li>{{> icons/check}}Logo, tax, discounts, 26 currencies</li>
-          <li>{{> icons/check}}Auto-saved drafts</li>
-          <li class="dim">· Small “Made with Kova” footer</li>
-          <li class="dim">· Supported by unobtrusive ads</li>
-        </ul>
-        <div class="btns"><a class="btn btn-ghost btn-block" href="app.html">Start for free</a></div>
-      </div>
-      <div class="plan pro">
-        <span class="tag">Most popular</span>
-        <h3>Pro</h3>
-        <p class="desc">For freelancers and businesses who invoice regularly.</p>
-        <div class="price">{{price.lifetime}} <small>one-time</small></div>
-        <div class="price-alt">or {{price.monthly}}/month · cancel any time</div>
-        <ul>
-          <li>{{> icons/check}}<b>Everything in Free</b></li>
-          <li>{{> icons/check}}No Kova branding on invoices</li>
-          <li>{{> icons/check}}No ads</li>
-          <li>{{> icons/check}}Saved clients</li>
-          <li>{{> icons/check}}Invoice history, duplicate &amp; paid tracking</li>
-          <li>{{> icons/check}}Custom brand colour</li>
-        </ul>
-        <div class="btns">
-          <button class="btn btn-primary btn-block" data-buy="lifetime">Get lifetime access</button>
-          <button class="btn btn-ghost btn-block" data-buy="monthly">Go monthly</button>
-          <a class="alt-link" href="#" data-open-license>Have a licence key?</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="faq" class="soft">
   <div class="container">
     <div class="section-head"><span class="kicker">FAQ</span><h2>Questions, answered</h2></div>
     <div class="faq">
-      <details><summary>Is Kova really free?</summary><p>Yes. Create and download as many invoices as you like, with no account and no trial period. Pro is an optional upgrade that removes branding and ads and adds time-saving tools.</p></details>
+      <details><summary>Is Kova really free?</summary><p>Yes, completely. Create and download as many invoices as you like, with no account, no trial and no paid plan. Saved clients, invoice history and brand colours are all included.</p></details>
       <details><summary>Do I need to create an account?</summary><p>No. Open the editor and start typing. Your business details are remembered on your device so they're ready next time.</p></details>
       <details><summary>Where is my data stored?</summary><p>Only in your own browser. Invoices are generated on your device and never uploaded to our servers. Clearing your browser data will remove them, so keep the PDFs you send.</p></details>
       <details><summary>Can I add VAT, GST or sales tax?</summary><p>Yes. Set a tax rate and label it however your country requires. You can also add a percentage or fixed discount.</p></details>
-      <details><summary>How does the lifetime plan work?</summary><p>Pay once, get Pro forever. You'll receive a licence key by email; paste it into Kova to unlock Pro on your device.</p></details>
-      <details><summary>Can I cancel the monthly plan?</summary><p>Any time, in one click from your receipt email. You keep Pro until the end of the period you've paid for.</p></details>
+      <details><summary>Do my invoices show Kova branding?</summary><p>No. Your invoices show only your business, your logo and your brand colour. Nothing on them says they were made with Kova.</p></details>
+      <details><summary>How is Kova free?</summary><p>Kova is supported by ads shown on this website. Your invoices never contain ads.</p></details>
     </div>
   </div>
 </section>

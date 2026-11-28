@@ -46,8 +46,8 @@ async function download() {
 
     await window.html2pdf().set({ ...PDF_OPTIONS, filename: fileName(state.inv) }).from(copy).save();
 
-    if (state.pro) { upsertHistory(); toast("PDF downloaded · saved to history"); }
-    else toast("PDF downloaded");
+    upsertHistory();
+    toast("PDF downloaded · saved to history");
   } catch (err) {
     console.error(err);
     toast("Sorry, the PDF couldn't be created. Try Print → Save as PDF.");

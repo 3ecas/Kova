@@ -1,4 +1,4 @@
-/* The invoice being edited, user settings and Pro status, plus two events:
+/* The invoice being edited and user settings, plus two events:
    changed() -> something changed: re-render the preview and autosave
    reload()  -> the whole invoice was replaced: refresh the form too       */
 import { KEYS, load, save } from "../lib/storage.js";
@@ -6,7 +6,7 @@ import { today, addDays, uid } from "../lib/format.js";
 import { DEFAULT_COLOUR } from "../data/colours.js";
 import { guessCurrency } from "../data/currencies.js";
 
-export const state = { inv: null, settings: null, pro: false };
+export const state = { inv: null, settings: null };
 
 const changeListeners = [];
 const reloadListeners = [];
@@ -45,11 +45,10 @@ export const saveSettings = () => save(KEYS.settings, state.settings);
 export const persistBusiness = () => save(KEYS.business, state.inv.from);
 export function setInvoice(inv) { state.inv = inv; saveDraft(); }
 
-export function initState(isPro) {
+export function initState() {
   const inv = load(KEYS.draft, null) || blankInvoice();
   if (!inv.items || !inv.items.length) inv.items = [blankItem()];
   if (!inv.docTitle) inv.docTitle = "Invoice";
   state.inv = inv;
   state.settings = load(KEYS.settings, { color: DEFAULT_COLOUR });
-  state.pro = isPro;
 }

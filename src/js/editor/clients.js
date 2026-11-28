@@ -1,9 +1,8 @@
-/* Pro: saved clients ("Bill to" details you can reuse in one click). */
+/* Saved clients ("Bill to" details you can reuse in one click). */
 import { $ } from "../lib/dom.js";
 import { KEYS, load, save } from "../lib/storage.js";
 import { uid } from "../lib/format.js";
 import { toast } from "../ui/toast.js";
-import { openUpgrade } from "../ui/modals.js";
 import { state, reload } from "./state.js";
 
 export function renderClients() {
@@ -14,7 +13,6 @@ export function renderClients() {
 }
 
 function saveClient() {
-  if (!state.pro) return openUpgrade();
   if (!state.inv.to.name) return toast("Add a client name first");
   const clients = load(KEYS.clients, []);
   const existing = clients.find(c => c.name.toLowerCase() === state.inv.to.name.toLowerCase());

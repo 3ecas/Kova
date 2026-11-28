@@ -1,5 +1,5 @@
 /* Live preview: fills the invoice document (partials/invoice-sheet.html) and the mini totals. */
-import { $, setSlot, setSlots, showGroup, cloneTemplate } from "../lib/dom.js";
+import { $, setSlots, showGroup, cloneTemplate } from "../lib/dom.js";
 import { money, num, formatDate } from "../lib/format.js";
 import { DEFAULT_COLOUR } from "../data/colours.js";
 import { state } from "./state.js";
@@ -34,13 +34,13 @@ function renderMiniTotals(inv, c, fmt) {
 }
 
 export function renderPreview() {
-  const { inv, pro, settings } = state;
+  const { inv, settings } = state;
   const c = calc(inv);
   const LB = labels(inv);
   const fmt = n => money(n, inv.currency || "USD");
   const sheet = $("#sheet");
 
-  sheet.style.setProperty("--accent", pro ? (settings.color || DEFAULT_COLOUR) : DEFAULT_COLOUR);
+  sheet.style.setProperty("--accent", settings.color || DEFAULT_COLOUR);
 
   const logo = $('[data-slot="logo"]', sheet);
   if (inv.from.logo) logo.src = inv.from.logo; else logo.removeAttribute("src");
@@ -65,9 +65,8 @@ export function renderPreview() {
     totalLabel: `Total (${inv.currency})`,
     payment: inv.payment, notes: inv.notes,
   });
-  setSlot(sheet, "footer", pro ? "" : "Made with Kova · free invoice generator");
 
-  showGroup(sheet, "paid", pro && inv.status === "paid");
+  showGroup(sheet, "paid", inv.status === "paid");
   showGroup(sheet, "fromTax", !!inv.from.taxId);
   showGroup(sheet, "due", !!(LB.due && inv.dueDate));
   showGroup(sheet, "reference", !!inv.reference);

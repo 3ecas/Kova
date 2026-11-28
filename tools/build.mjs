@@ -58,12 +58,10 @@ const bySlug = slug => {
 };
 
 // ---------------------------------------------------------------- data for every page
-const sym = CONFIG.pricing.currencySymbol;
 const GLOBAL = {
   config: CONFIG,
   site: { url: SITE },
   year: new Date().getFullYear(),
-  price: { monthly: sym + CONFIG.pricing.monthly, lifetime: sym + CONFIG.pricing.lifetime },
   groups: content.groups,
   popular: content.popular.map(bySlug),
   templateCount: content.pages.length,
@@ -89,7 +87,7 @@ function renderPage({ outFile, page, body, data = {} }) {
     ...GLOBAL, ...data,
     page: { ogTitle: page.title, ...page },
     base,
-    homeHref: page.home ? "" : base,   // "#pricing" on the home page, "../#pricing" elsewhere
+    homeHref: page.home ? "" : base,   // "#faq" on the home page, "../#faq" elsewhere
     canonical,
     ogType: page.ogType || "website",
   };

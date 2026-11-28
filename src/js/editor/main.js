@@ -1,7 +1,6 @@
 /* Wires the editor together. Each feature lives in its own module in this folder. */
 import { $, $$ } from "../lib/dom.js";
 import { setStorageErrorHandler } from "../lib/storage.js";
-import { license } from "../core/license.js";
 import { toast } from "../ui/toast.js";
 import { state, initState, onChange, setInvoice, blankInvoice, reload, saveDraft } from "./state.js";
 import { initForm, syncForm } from "./form.js";
@@ -12,7 +11,7 @@ import { initPdf } from "./pdf.js";
 import { initHistory, upsertHistory } from "./history.js";
 import { initClients, renderClients } from "./clients.js";
 import { initBrand, renderSwatches } from "./brand.js";
-import { initPro, applyPro } from "./pro.js";
+import { renderAds } from "./ads.js";
 import { applyPreset } from "./presets.js";
 
 /* Autosave: "Saving…" while typing, then store the draft. */
@@ -24,11 +23,11 @@ function scheduleSave() {
 }
 
 function startNewInvoice() {
-  if (state.pro) upsertHistory();
+  upsertHistory();
   setInvoice(blankInvoice());
   reload();
   window.scrollTo({ top: 0, behavior: "smooth" });
-  toast(state.pro ? "New invoice started · previous one is in history" : "New invoice started");
+  toast("New invoice started · previous one is in history");
 }
 
 /* Mobile: switch between the form and the preview. */
@@ -43,7 +42,7 @@ function initTabs() {
 
 export function initEditor() {
   setStorageErrorHandler(() => toast("Storage is full. Try a smaller logo."));
-  initState(license.isPro());
+  initState();
   applyPreset();
 
   onChange(renderPreview);
@@ -56,14 +55,14 @@ export function initEditor() {
   initHistory();
   initClients();
   initBrand();
-  initPro();
   initTabs();
   $("#newBtn").addEventListener("click", startNewInvoice);
 
   syncForm();
   renderClients();
   renderSwatches();
-  applyPro();
+  renderAds();
+  renderPreview();
   saveDraft();
 
   window.addEventListener("resize", fitPreview);

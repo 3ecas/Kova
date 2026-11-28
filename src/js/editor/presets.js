@@ -17,7 +17,7 @@ export function applyPreset() {
 
   if (!isEmptyInvoice(state.inv)) {
     if (!confirm(`Start a new invoice from the "${preset.name}" template?\nYour current draft will be replaced.`)) return;
-    if (state.pro) upsertHistory();
+    upsertHistory();
     state.inv = blankInvoice();
   }
   const inv = state.inv;
