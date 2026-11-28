@@ -1,0 +1,33 @@
+---
+{
+  "priority": "0.8",
+  "title": "Free Invoice Templates by Profession & Country | Kova",
+  "ogTitle": "Free Invoice Templates by Profession & Country | Kova",
+  "description": "Free invoice templates for freelancers, designers, photographers, contractors and more, plus UK VAT, EU VAT and Australian GST templates. Download as PDF.",
+  "css": ["pages/content.css"],
+  "schema": ["templatesCollection"]
+}
+---
+<header class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="{{base}}">Kova</a><span>›</span><span>Templates</span></div>
+    <h1>Free invoice templates</h1>
+    <p class="lede">Pick a template for your profession or country. It opens pre-filled in the editor, ready to customise and download as a PDF. Free, no sign-up.</p>
+  </div>
+</header>
+<section class="pt-sm">
+  <div class="container">
+    {{#groups}}
+    <h2 class="tcat">{{label}}</h2>
+    <div class="tcards">
+      {{#pages}}{{> tcard}}
+      {{/pages}}
+    </div>
+    {{/groups}}
+    <div class="cta mt-xl">
+      <h2>Don't see your profession?</h2>
+      <p>The blank editor works for any kind of invoice.</p>
+      <a class="btn btn-primary" href="{{base}}app.html">Start a blank invoice</a>
+    </div>
+  </div>
+</section>

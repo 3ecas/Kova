@@ -1,0 +1,11 @@
+{
+  "name": "kova",
+  "private": true,
+  "type": "module",
+  "description": "Kova — free online invoice generator with a paid Pro tier.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/build.mjs && node tools/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

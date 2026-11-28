@@ -1,0 +1,12 @@
+<div class="mock" aria-label="Example {{tpl.name}} invoice">
+  <div class="mock-top">
+    <div class="mock-brand"><i></i><div>Your Business<div class="mock-sub">you@business.com</div></div></div>
+    <div class="text-right"><h4>{{mock.title}}</h4><div class="muted">#INV-0001</div></div>
+  </div>
+  <table><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead><tbody>
+    {{#mock.rows}}<tr><td>{{desc}}</td><td class="r">{{qty}}</td><td class="r">{{amount}}</td></tr>{{/mock.rows}}
+  </tbody></table>
+  {{#mock.taxes}}<div class="mock-row muted"><span>{{label}} ({{rate}}%)</span><span>{{amount}}</span></div>{{/mock.taxes}}
+  <div class="mock-total"><span>Total</span><span>{{mock.total}}</span></div>
+  <div class="mock-badge">{{> icons/check}}Free · no sign-up</div>
+</div>

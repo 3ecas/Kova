@@ -1,0 +1,58 @@
+<!-- The A4 invoice document. Filled in by js/editor/preview.js:
+     [data-slot]  = text to fill in, [data-group] = parts shown or hidden together. -->
+<div class="sheet" id="sheet">
+  <div class="inv-status" data-group="paid">PAID</div>
+
+  <div class="inv-top">
+    <div class="inv-from">
+      <img class="inv-logo" data-slot="logo" alt="" hidden>
+      <b data-slot="fromName" data-empty="Your business name"></b>
+      <div class="inv-muted inv-lines" data-slot="fromAddress"></div>
+      <div class="inv-muted" data-slot="fromContact"></div>
+      <div class="inv-muted" data-group="fromTax">Tax ID: <span data-slot="fromTax"></span></div>
+    </div>
+    <div class="inv-title">
+      <h1 data-slot="docTitle"></h1>
+      <dl class="inv-meta">
+        <dt data-slot="noLabel"></dt><dd data-slot="number"></dd>
+        <dt data-slot="issuedLabel"></dt><dd data-slot="issueDate"></dd>
+        <dt data-group="due" data-slot="dueLabel"></dt><dd data-group="due" data-slot="dueDate"></dd>
+        <dt data-group="reference">Reference</dt><dd data-group="reference" data-slot="reference"></dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="inv-parties">
+    <div>
+      <div class="inv-label" data-slot="toLabel"></div>
+      <b data-slot="toName" data-empty="Client name"></b>
+      <div class="inv-muted inv-lines" data-slot="toAddress"></div>
+      <div class="inv-muted" data-slot="toEmail"></div>
+    </div>
+    <div class="amount-col">
+      <div class="inv-label" data-slot="amountLabel"></div>
+      <div class="inv-amount" data-slot="total"></div>
+      <div class="inv-muted" data-group="due"><span data-slot="dueLabel"></span> <span data-slot="dueDate"></span></div>
+    </div>
+  </div>
+
+  <table class="inv-table">
+    <thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead>
+    <tbody data-slot="rows"></tbody>
+  </table>
+
+  <div class="inv-sum">
+    <div><span class="inv-muted">Subtotal</span><span data-slot="subtotal"></span></div>
+    <div data-group="discount"><span class="inv-muted" data-slot="discountLabel"></span><span data-slot="discount"></span></div>
+    <div data-group="tax"><span class="inv-muted" data-slot="taxLabel"></span><span data-slot="tax"></span></div>
+    <div data-group="tax2"><span class="inv-muted" data-slot="tax2Label"></span><span data-slot="tax2"></span></div>
+    <div class="total"><span data-slot="totalLabel"></span><span data-slot="total"></span></div>
+  </div>
+
+  <div class="inv-notes" data-group="notesBlock">
+    <div><div data-group="payment"><div class="inv-label">Payment details</div><div data-slot="payment"></div></div></div>
+    <div><div data-group="notes"><div class="inv-label">Notes</div><div data-slot="notes"></div></div></div>
+  </div>
+
+  <div class="inv-foot" data-slot="footer"></div>
+</div>

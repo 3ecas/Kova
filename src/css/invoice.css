@@ -1,0 +1,47 @@
+/* =====================================================================
+   invoice.css: the A4 invoice document itself.
+   Used by the live preview and by the PDF export, so keep it print-safe:
+   fixed pixel sizes, no hover effects, colours via --accent.
+   ===================================================================== */
+
+.sheet { width: 794px; min-height: 1123px; background: #fff; box-shadow: var(--shadow); border-radius: 4px; padding: 64px 64px 56px; color: #141a2e; font-family: var(--font); font-size: 13px; line-height: 1.5; position: relative; display: flex; flex-direction: column; --accent: #4338ca; }
+
+/* The copy rendered off-screen for the PDF: slightly shorter so one A4 page fits with margins */
+.sheet.for-pdf { box-shadow: none; border-radius: 0; min-height: 1050px; padding-top: 56px; padding-bottom: 40px; }
+.pdf-host { position: fixed; left: 0; top: 0; width: 794px; z-index: -1; pointer-events: none; background: #fff; }
+
+/* Header */
+.inv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 40px; }
+.inv-logo { max-width: 180px; max-height: 72px; object-fit: contain; margin-bottom: 14px; }
+.inv-from b { font-size: 17px; display: block; margin-bottom: 2px; }
+.inv-muted { color: #6b7289; }
+.inv-lines { white-space: pre-line; }
+.inv-title { text-align: right; }
+.inv-title h1 { font-size: 34px; letter-spacing: .02em; color: var(--accent); margin: 0 0 6px; font-weight: 800; }
+.inv-meta { display: grid; grid-template-columns: auto auto; gap: 3px 16px; justify-content: end; font-size: 13px; }
+.inv-meta dt { color: #6b7289; text-align: right; }
+.inv-meta dd { margin: 0; font-weight: 600; text-align: right; }
+
+/* Parties */
+.inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; padding: 18px 20px; background: #f7f8fb; border-radius: 10px; }
+.inv-parties .amount-col { text-align: right; }
+.inv-amount { font-size: 24px; font-weight: 800; }
+.inv-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 6px; }
+
+/* Line items */
+.inv-table { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+.inv-table th { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: #6b7289; font-weight: 700; text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--accent); }
+.inv-table td { padding: 12px 8px; border-bottom: 1px solid #e9ebf1; vertical-align: top; }
+.inv-table tr { page-break-inside: avoid; break-inside: avoid; }
+.inv-table .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Totals */
+.inv-sum { margin-left: auto; width: 300px; display: grid; gap: 7px; }
+.inv-sum div { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.inv-sum .total { margin-top: 6px; padding: 12px 14px; background: var(--accent); color: #fff; border-radius: 8px; font-weight: 800; font-size: 16px; }
+
+/* Notes, footer, paid stamp */
+.inv-notes { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; white-space: pre-wrap; }
+.inv-foot { margin-top: auto; padding-top: 28px; text-align: center; font-size: 11px; color: #9aa0b3; }
+.inv-status { position: absolute; top: 30px; right: -6px; font-weight: 800; font-size: 12px; letter-spacing: .12em; padding: 6px 14px; border-radius: 6px 0 0 6px; background: #0f9d6b; color: #fff; }
+.empty-line { color: #b4b9c8; font-style: italic; }

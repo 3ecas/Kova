@@ -1,0 +1,79 @@
+/* =====================================================================
+   base.css: design tokens, reset, typography, buttons, forms, utilities.
+   Loaded on every page.
+   ===================================================================== */
+
+/* ---- Design tokens ---- */
+:root {
+  --ink: #0b1020; --ink-2: #2a3147; --muted: #5d6680; --line: #e6e8ef; --line-2: #d5d9e4;
+  --bg: #ffffff; --bg-soft: #f6f7fb; --bg-tint: #eef0ff;
+  --brand: #4338ca; --brand-2: #5b50f0; --brand-ink: #ffffff; --brand-soft: #e8e7ff;
+  --ok: #0f9d6b; --warn: #b7791f; --danger: #d14343;
+  --radius: 14px; --radius-sm: 10px;
+  --shadow-sm: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+  --shadow: 0 12px 32px -12px rgba(16,24,40,.18), 0 4px 8px -4px rgba(16,24,40,.06);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---- Reset ---- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.55; font-size: 16px; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: var(--brand); }
+h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .5em; }
+p { margin: 0 0 1em; }
+
+/* ---- Layout primitives ---- */
+.container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+section { padding: 88px 0; }
+.soft { background: var(--bg-soft); }
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 52px; }
+.section-head h2 { font-size: clamp(30px, 3.6vw, 42px); font-weight: 800; }
+.section-head p { color: var(--muted); font-size: 18px; }
+.section-head.compact { margin-bottom: 32px; }
+.section-head.compact h2 { font-size: 30px; }
+.kicker { color: var(--brand); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; display: block; }
+
+/* ---- Utilities (replace inline styles) ---- */
+.muted { color: var(--muted); }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.hint { color: var(--muted); font-weight: 400; }
+.mt-lg { margin-top: 28px; }
+.mt-xl { margin-top: 64px; }
+.pt-md { padding-top: 64px; }
+.pt-sm { padding-top: 24px; }
+.check { width: 16px; height: 16px; color: var(--ok); flex: none; }
+
+/* ---- Buttons ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px/1 var(--font); padding: 13px 20px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: background .15s, box-shadow .15s, transform .05s, border-color .15s; white-space: nowrap; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--brand); color: var(--brand-ink); box-shadow: 0 6px 16px -6px rgba(67,56,202,.6); }
+.btn-primary:hover { background: var(--brand-2); }
+.btn-ghost { background: #fff; color: var(--ink); border-color: var(--line-2); }
+.btn-ghost:hover { border-color: var(--ink-2); }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { background: #1c2338; }
+.btn-sm { padding: 9px 14px; font-size: 14px; }
+.btn-block { width: 100%; }
+.link-btn { background: none; border: 0; color: var(--brand); font: 600 13px var(--font); cursor: pointer; padding: 0; }
+.link-btn.danger { color: var(--danger); }
+
+/* ---- Logo ---- */
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.03em; color: var(--ink); text-decoration: none; }
+.logo-mark { width: 30px; height: 30px; }
+
+/* ---- Forms ---- */
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.input { width: 100%; font: 15px var(--font); padding: 11px 13px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: #fff; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+.input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(67,56,202,.15); }
+.msg { font-size: 14px; margin-top: 10px; min-height: 20px; }
+.msg.err { color: var(--danger); }
+.msg.ok { color: var(--ok); }
+
+@media (max-width: 640px) {
+  section { padding: 64px 0; }
+}

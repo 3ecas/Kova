@@ -1,0 +1,65 @@
+<header class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="{{base}}">Kova</a><span>›</span><a href="{{base}}templates/">Templates</a><span>›</span><span>{{tpl.name}}</span></div>
+    <div class="hero-grid">
+      <div>
+        <h1>{{tpl.h1}}</h1>
+        <p class="lede">{{tpl.lede}}</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="{{appUrl}}">{{tpl.cta}} — free</a>
+          <a class="btn btn-ghost" href="#guide">Read the guide</a>
+        </div>
+        <div class="hero-meta"><span>{{> icons/check}}No sign-up</span><span>{{> icons/check}}Instant PDF</span><span>{{> icons/check}}Private: stays on your device</span></div>
+      </div>
+      {{> mock-invoice}}
+    </div>
+  </div>
+</header>
+
+<section id="guide" class="pt-md">
+  <div class="container prose-wrap">
+    <article class="prose">
+      {{#tpl.sections}}
+      <h2>{{h}}</h2>
+      {{{html}}}
+      {{/tpl.sections}}
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq flush">
+        {{#tpl.faq}}<details><summary>{{q}}</summary><p>{{a}}</p></details>
+        {{/tpl.faq}}
+      </div>
+    </article>
+    <aside class="side">
+      <div class="side-card">
+        <h3>Use this template</h3>
+        <p>Opens the editor pre-filled with this template: sample items, currency and tax. Change anything, then download your PDF.</p>
+        <a class="btn btn-primary btn-block" href="{{appUrl}}">{{tpl.cta}}</a>
+      </div>
+      <div class="side-card">
+        <h3>More templates</h3>
+        <ul>{{#sideLinks}}<li><a href="{{base}}{{slug}}/">{{name}}</a></li>{{/sideLinks}}<li><a href="{{base}}templates/">All templates →</a></li></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="container">
+    <div class="section-head compact"><h2>Related templates &amp; guides</h2></div>
+    <div class="tcards">
+      {{#related}}{{> tcard}}
+      {{/related}}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <h2>Ready to send your invoice?</h2>
+      <p>Free, private and ready in under a minute. No sign-up required.</p>
+      <a class="btn btn-primary" href="{{appUrl}}">{{tpl.cta}}</a>
+    </div>
+  </div>
+</section>

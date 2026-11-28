@@ -1,0 +1,205 @@
+---
+{
+  "priority": "0.9",
+  "title": "Create an Invoice — Free Invoice Generator | Kova",
+  "ogTitle": "Create an Invoice — Free Invoice Generator | Kova",
+  "description": "Fill in your details, preview live, and download a professional PDF invoice for free. No sign-up required.",
+  "bodyClass": "app",
+  "tab": "edit",
+  "nav": false,
+  "footer": false,
+  "css": ["invoice.css", "pages/editor.css"],
+  "vendor": ["vendor/html2pdf.bundle.min.js"],
+  "modules": ["editor.js"]
+}
+---
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="./"><img class="logo-mark" src="img/logo.svg" alt="">Kova</a>
+    <div class="actions">
+      <span class="pro-pill" id="proPill" hidden>PRO</span>
+      <button class="icon-btn" id="upgradeBtn" data-open-upgrade>
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.6 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></svg><span class="lbl">Go Pro</span></button>
+      <button class="icon-btn" id="historyBtn" title="Invoice history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="lbl">History</span></button>
+      <button class="icon-btn hide-m" id="newBtn" title="Start a new invoice">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"/></svg><span class="lbl">New</span></button>
+      <button class="btn btn-primary btn-sm" id="downloadBtn">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v8.6l2.3-2.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 111.4-1.4L9 11.6V3a1 1 0 011-1zM3 15a1 1 0 011 1v1h12v-1a1 1 0 112 0v2a1 1 0 01-1 1H3a1 1 0 01-1-1v-2a1 1 0 011-1z"/></svg><span id="downloadLabel">Download PDF</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="mtabs" role="tablist">
+  <button class="active" data-tab="edit">Edit</button>
+  <button data-tab="preview">Preview</button>
+</div>
+
+<main class="workspace">
+  <!-- ============ FORM ============ -->
+  <div class="panel">
+
+    <div class="card">
+      <div class="card-h"><h2>Your business</h2><span class="sub">Remembered on this device</span></div>
+      <label class="logo-drop" for="logoInput">
+        <div class="thumb">
+          <img id="logoThumbImg" alt="Logo" hidden>
+          <span id="logoThumbIcon">{{> icons/image}}</span>
+        </div>
+        <div><b>Add your logo</b><span>PNG, JPG or SVG · optional</span></div>
+        <input type="file" id="logoInput" accept="image/*" hidden>
+      </label>
+      <div class="logo-remove-row"><button class="link-btn danger" id="logoRemove" hidden>Remove logo</button></div>
+      <div class="field"><label for="f-from-name">Business name</label><input class="input" id="f-from-name" data-bind="from.name" placeholder="Northwind Studio"></div>
+      <div class="grid2">
+        <div class="field"><label for="f-from-email">Email</label><input class="input" id="f-from-email" type="email" data-bind="from.email" placeholder="you@company.com"></div>
+        <div class="field"><label for="f-from-phone">Phone</label><input class="input" id="f-from-phone" data-bind="from.phone" placeholder="+1 555 0100"></div>
+      </div>
+      <div class="field"><label for="f-from-address">Address</label><textarea class="input" id="f-from-address" data-bind="from.address" rows="2" placeholder="Street, City, Postcode, Country"></textarea></div>
+      <div class="field"><label for="f-from-tax">Tax / VAT number <span class="hint">(optional)</span></label><input class="input" id="f-from-tax" data-bind="from.taxId" placeholder="e.g. GB123456789"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Bill to</h2>
+        <div class="card-h-actions">
+          <button class="link-btn" id="saveClientBtn">Save client <span class="badge-pro" data-pro-badge>PRO</span></button>
+        </div>
+      </div>
+      <div class="field pro-lock" id="clientPickWrap">
+        <label for="clientPick">Saved clients <span class="badge-pro" data-pro-badge>PRO</span></label>
+        <select class="input" id="clientPick"></select>
+      </div>
+      <div class="field"><label for="f-to-name">Client name</label><input class="input" id="f-to-name" data-bind="to.name" placeholder="Acme Corporation"></div>
+      <div class="field"><label for="f-to-email">Client email</label><input class="input" id="f-to-email" type="email" data-bind="to.email" placeholder="accounts@acme.com"></div>
+      <div class="field"><label for="f-to-address">Client address</label><textarea class="input" id="f-to-address" data-bind="to.address" rows="2" placeholder="Street, City, Postcode, Country"></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Invoice details</h2></div>
+      <div class="field"><label for="f-doctitle">Document type</label>
+        <select class="input" id="f-doctitle" data-bind="docTitle">
+          <option>Invoice</option><option>Tax Invoice</option><option>Proforma Invoice</option><option>Commercial Invoice</option>
+          <option>Quote</option><option>Estimate</option><option>Receipt</option>
+        </select></div>
+      <div class="grid2">
+        <div class="field"><label for="f-number">Invoice number</label><input class="input" id="f-number" data-bind="number"></div>
+        <div class="field"><label for="f-currency">Currency</label><select class="input" id="f-currency" data-bind="currency"></select></div>
+        <div class="field"><label for="f-issue">Issue date</label><input class="input" type="date" id="f-issue" data-bind="issueDate"></div>
+        <div class="field"><label for="f-due">Due date</label><input class="input" type="date" id="f-due" data-bind="dueDate"></div>
+      </div>
+      <div class="field"><label for="f-po">Reference / PO <span class="hint">(optional)</span></label><input class="input" id="f-po" data-bind="reference" placeholder="PO-1234"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Items</h2></div>
+      <div class="items-head"><span>Description</span><span>Qty</span><span>Rate</span><span class="text-right">Amount</span><span></span></div>
+      <div id="items"></div>
+      <button class="add-item" id="addItem">+ Add line item</button>
+      <div class="grid3 spaced">
+        <div class="field"><label for="f-taxlabel">Tax label</label><input class="input" id="f-taxlabel" data-bind="taxLabel" placeholder="Tax"></div>
+        <div class="field"><label for="f-taxrate">Tax rate %</label><input class="input" id="f-taxrate" type="number" min="0" step="0.01" data-bind="taxRate" placeholder="0"></div>
+        <div class="field"><label for="f-disc">Discount</label>
+          <div class="disc-row">
+            <input class="input" id="f-disc" type="number" min="0" step="0.01" data-bind="discount" placeholder="0">
+            <select class="input" data-bind="discountType" aria-label="Discount type"><option value="pct">%</option><option value="fixed">Fixed</option></select>
+          </div>
+        </div>
+      </div>
+      <details id="tax2Box" class="tax2">
+        <summary>Add a second tax <span class="hint">(e.g. PST, QST, SGST)</span></summary>
+        <div class="grid2">
+          <div class="field"><label for="f-tax2label">Second tax label</label><input class="input" id="f-tax2label" data-bind="tax2Label" placeholder="PST"></div>
+          <div class="field"><label for="f-tax2rate">Second tax rate %</label><input class="input" id="f-tax2rate" type="number" min="0" step="0.001" data-bind="tax2Rate" placeholder="0"></div>
+        </div>
+      </details>
+      <div class="totals-mini" id="totalsMini">
+        <div><span>Subtotal</span><span data-slot="subtotal"></span></div>
+        <div data-group="discount"><span>Discount</span><span data-slot="discount"></span></div>
+        <div data-group="tax"><span data-slot="taxLabel"></span><span data-slot="tax"></span></div>
+        <div data-group="tax2"><span data-slot="tax2Label"></span><span data-slot="tax2"></span></div>
+        <div class="grand"><span>Total</span><span data-slot="total"></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Notes &amp; payment</h2></div>
+      <div class="field"><label for="f-payment">Payment details</label><textarea class="input" id="f-payment" data-bind="payment" rows="3" placeholder="Bank: …  IBAN: …  or  PayPal: you@company.com"></textarea></div>
+      <div class="field"><label for="f-notes">Notes / terms</label><textarea class="input" id="f-notes" data-bind="notes" rows="2" placeholder="Thank you for your business! Payment due within 14 days."></textarea></div>
+    </div>
+
+    <div class="card pro-lock" id="brandCard">
+      <div class="card-h"><h2>Brand colour</h2><span class="badge-pro" data-pro-badge>PRO</span></div>
+      <div class="swatches" id="swatches">
+        <input type="color" id="customColor" aria-label="Custom colour">
+      </div>
+    </div>
+
+    <div class="ad-slot" id="adSlot" hidden>
+      <div class="house-ad" id="houseAd">
+        <img src="img/logo.svg" width="40" height="40" alt="">
+        <div class="house-ad-text"><b>Remove ads &amp; branding</b><span>Kova Pro: saved clients, history, brand colours.</span></div>
+        <button class="btn btn-primary btn-sm" data-open-upgrade>Go Pro</button>
+      </div>
+      <div class="ad-box" id="adBox" hidden>
+        <div class="ad-label">Advertisement</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LIVE PREVIEW ============ -->
+  <div class="preview-wrap">
+    <div class="preview-bar"><span>Live preview · A4</span><span id="saveState">Draft saved</span></div>
+    <div class="stage" id="stage">
+      <div class="sheet-holder" id="sheetHolder">
+        {{> invoice-sheet}}
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ HISTORY DRAWER (Pro) ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Invoice history">
+  <div class="drawer-h"><h3>Invoice history</h3><button class="x icon-btn" id="drawerClose" aria-label="Close">×</button></div>
+  <div class="drawer-body" id="historyBody">
+    <p class="hist-empty" id="histEmpty">No invoices yet. Every invoice you download is saved here automatically.</p>
+    <div class="hist-summary" id="histSummary">
+      <div><small>Invoices</small><b data-slot="count"></b></div>
+      <div><small data-slot="outstandingLabel"></small><b data-slot="outstanding"></b></div>
+    </div>
+    <div id="histList"></div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<!-- ============ TEMPLATES (cloned by JavaScript) ============ -->
+<template id="tpl-item-row">
+  <div class="item">
+    <input class="input sm d" placeholder="Item or service" data-f="desc" aria-label="Description">
+    <input class="input sm q" type="number" min="0" step="any" data-f="qty" aria-label="Quantity">
+    <input class="input sm r" type="number" min="0" step="0.01" placeholder="0.00" data-f="rate" aria-label="Rate">
+    <div class="amt"></div>
+    <button class="rm" title="Remove line" aria-label="Remove line">×</button>
+  </div>
+</template>
+
+<template id="tpl-invoice-row">
+  <tr><td class="inv-lines" data-slot="desc"></td><td class="n" data-slot="qty"></td><td class="n" data-slot="rate"></td><td class="n" data-slot="amount"></td></tr>
+</template>
+
+<template id="tpl-invoice-empty-row">
+  <tr><td colspan="4" class="empty-line">Your line items will appear here</td></tr>
+</template>
+
+<template id="tpl-history-item">
+  <div class="hist">
+    <div class="hist-top"><b data-slot="title"></b><b data-slot="total"></b></div>
+    <div class="meta" data-slot="dates"></div>
+    <div class="hist-actions">
+      <button class="status" data-act="status"></button>
+      <button class="link-btn" data-act="open">Open</button>
+      <button class="link-btn" data-act="dup">Duplicate</button>
+      <button class="link-btn danger" data-act="del">Delete</button>
+    </div>
+  </div>
+</template>
