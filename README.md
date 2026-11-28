@@ -24,7 +24,7 @@ Static site: plain HTML, CSS and JavaScript. No build step, no server, no databa
 
 The pages under `/templates/` and `/<slug>/` (e.g. `/uk-vat-invoice-template/`) are **generated**. Don't edit their HTML by hand.
 
-- Content lives in `tools/pages.mjs`: one entry per page (title, intro, sections, FAQ, and the editor preset).
+- Content lives in `tools/pages.mjs`, `tools/pages-professions-2.mjs` and `tools/pages-batch-2.mjs`: one entry per page (title, intro, sections, FAQ, and the editor preset). `tools/pages.mjs` combines them and sets the hub's section order.
 - Run `node tools/build-pages.mjs` to rebuild every page, the templates hub, `assets/presets.js`, `sitemap.xml` and the "Templates" block on the home page.
 - Each page's **Create** button opens `app.html?preset=<slug>`, which pre-fills the editor (currency, tax, document type, sample items).
 - The site URL used in canonical links and the sitemap comes from `brand.siteUrl` in `config.js`.

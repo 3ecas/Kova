@@ -141,3 +141,6 @@ input[type=date].input{min-height:46px}
   .topbar-inner{padding:0 12px}
   .icon-btn .lbl{display:none}
 }
+
+.tax2 summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--brand);margin-top:2px}
+.tax2[open] summary{margin-bottom:2px}

@@ -76,7 +76,7 @@
     <div class="card">
       <div class="card-h"><h2>Invoice details</h2></div>
       <div class="field"><label for="f-doctitle">Document type</label>
-        <select class="input" id="f-doctitle" data-bind="docTitle"><option>Invoice</option><option>Tax Invoice</option><option>Proforma Invoice</option></select></div>
+        <select class="input" id="f-doctitle" data-bind="docTitle"><option>Invoice</option><option>Tax Invoice</option><option>Proforma Invoice</option><option>Commercial Invoice</option><option>Quote</option><option>Estimate</option><option>Receipt</option></select></div>
       <div class="grid2">
         <div class="field"><label for="f-number">Invoice number</label><input class="input" id="f-number" data-bind="number"></div>
         <div class="field"><label for="f-currency">Currency</label><select class="input" id="f-currency" data-bind="currency"></select></div>
@@ -101,6 +101,13 @@
           </div>
         </div>
       </div>
+      <details id="tax2Box" class="tax2">
+        <summary>Add a second tax <span class="inv-muted" style="font-weight:400">(e.g. PST, QST, SGST)</span></summary>
+        <div class="grid2" style="margin-top:10px">
+          <div class="field"><label for="f-tax2label">Second tax label</label><input class="input" id="f-tax2label" data-bind="tax2Label" placeholder="PST"></div>
+          <div class="field"><label for="f-tax2rate">Second tax rate %</label><input class="input" id="f-tax2rate" type="number" min="0" step="0.001" data-bind="tax2Rate" data-num placeholder="0"></div>
+        </div>
+      </details>
       <div class="totals-mini" id="totalsMini"></div>
     </div>
 

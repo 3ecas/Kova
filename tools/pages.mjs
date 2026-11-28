@@ -9,9 +9,12 @@
 // sections  -> [heading, html] pairs for the article body
 // faq       -> [question, answer] pairs (also emitted as FAQPage schema)
 
+import { professions2 } from "./pages-professions-2.mjs";
+import { batch2 } from "./pages-batch-2.mjs";
+
 const PAY_NOTE = "Thank you for your business! Payment is due within 14 days.";
 
-export const pages = [
+const batch1 = [
   // ───────────────────────────── PROFESSIONS ─────────────────────────────
   {
     slug: "freelance-invoice-template",
@@ -581,8 +584,12 @@ export const pages = [
   },
 ];
 
+// Order here = order on the /templates/ hub.
+export const pages = [...batch1, ...professions2, ...batch2];
+
 export const groups = {
   profession: "Invoice templates by profession",
   country: "Invoice templates by country & tax",
+  document: "Receipts, quotes & other documents",
   guide: "Invoicing guides",
 };

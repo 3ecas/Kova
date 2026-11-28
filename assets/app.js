@@ -46,7 +46,7 @@
       from: load(K.biz, { name: "", email: "", phone: "", address: "", taxId: "", logo: "" }),
       to: { name: "", email: "", address: "" },
       items: [{ id: uid(), desc: "", qty: 1, rate: "" }],
-      taxLabel: "Tax", taxRate: "", discount: "", discountType: "pct",
+      taxLabel: "Tax", taxRate: "", tax2Label: "", tax2Rate: "", discount: "", discountType: "pct",
       payment: "", notes: "Thank you for your business!", status: "unpaid"
     };
   }
@@ -69,7 +69,8 @@
     discount = round2(Math.min(Math.max(discount, 0), subtotal));
     const taxable = subtotal - discount;
     const tax = round2(taxable * num(inv.taxRate) / 100);
-    return { lines, subtotal, discount, tax, total: round2(taxable + tax) };
+    const tax2 = round2(taxable * num(inv.tax2Rate) / 100); // e.g. PST/QST in Canada, SGST in India
+    return { lines, subtotal, discount, tax, tax2, total: round2(taxable + tax + tax2) };
   }
 
   // ---------- binding ----------
@@ -81,7 +82,8 @@
   }
   function syncForm() {
     $$("[data-bind]").forEach(el => { const v = getPath(inv, el.dataset.bind); el.value = v == null ? "" : v; });
-    renderItems(); renderLogo();
+    renderItems(); renderLogo(); syncDueLabel();
+    const t2 = document.getElementById("tax2Box"); if (t2 && num(inv.tax2Rate)) t2.open = true;
   }
   document.addEventListener("input", e => {
     const el = e.target;
@@ -92,7 +94,12 @@
       changed();
     }
   });
+  function syncDueLabel() {
+    const l = labels(), lab = document.querySelector('label[for="f-due"]');
+    if (lab) lab.textContent = l.due ? l.due.replace(/^./, ch => ch.toUpperCase()) : "Due date (not shown on receipts)";
+  }
   document.addEventListener("change", e => {
+    if (e.target.dataset.bind === "docTitle") syncDueLabel();
     if (e.target.dataset.bind === "currency") { settings.currency = inv.currency; save(K.settings, settings); renderItems(); changed(); }
     if (e.target.dataset.bind === "discountType") changed();
   });
@@ -164,8 +171,18 @@
   const fmtDate = iso => { if (!iso) return ""; const d = new Date(iso + "T00:00:00"); return isNaN(d) ? iso : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); };
   const nl = s => esc(s).replace(/\n/g, "<br>");
 
+  // Labels change with the document type (quotes are "valid until", receipts are "paid").
+  const DOC_LABELS = {
+    "Quote": { due: "Valid until", amount: "Quote total", no: "Quote no.", to: "Prepared for" },
+    "Estimate": { due: "Valid until", amount: "Estimated total", no: "Estimate no.", to: "Prepared for" },
+    "Receipt": { due: null, amount: "Amount paid", no: "Receipt no.", issued: "Date paid", to: "Received from" },
+    "Proforma Invoice": { due: "Payment due", amount: "Amount payable", no: "Proforma no." }
+  };
+  function labels() { return Object.assign({ due: "Due", amount: "Amount due", no: "Invoice no.", issued: "Issued", to: "Billed to" }, DOC_LABELS[inv.docTitle] || {}); }
+
   function renderPreview() {
     const c = calc();
+    const LB = labels();
     const accent = pro ? (settings.color || COLOURS[0]) : COLOURS[0];
     const sheet = $("#sheet");
     sheet.style.setProperty("--accent", accent);
@@ -187,18 +204,18 @@
         <div class="inv-title">
           <h1>${esc((inv.docTitle || "Invoice").toUpperCase())}</h1>
           <dl class="inv-meta">
-            <dt>Invoice no.</dt><dd>${esc(inv.number)}</dd>
-            <dt>Issued</dt><dd>${fmtDate(inv.issueDate)}</dd>
-            <dt>Due</dt><dd>${fmtDate(inv.dueDate)}</dd>
+            <dt>${LB.no}</dt><dd>${esc(inv.number)}</dd>
+            <dt>${LB.issued}</dt><dd>${fmtDate(inv.issueDate)}</dd>
+            ${LB.due && inv.dueDate ? `<dt>${LB.due}</dt><dd>${fmtDate(inv.dueDate)}</dd>` : ""}
             ${inv.reference ? `<dt>Reference</dt><dd>${esc(inv.reference)}</dd>` : ""}
           </dl>
         </div>
       </div>
       <div class="inv-parties">
-        <div><div class="inv-label">Billed to</div><b>${esc(inv.to.name) || '<span class="empty-line">Client name</span>'}</b>
+        <div><div class="inv-label">${LB.to}</div><b>${esc(inv.to.name) || '<span class="empty-line">Client name</span>'}</b>
           <div class="inv-muted">${nl(inv.to.address)}</div><div class="inv-muted">${esc(inv.to.email)}</div></div>
-        <div style="text-align:right"><div class="inv-label">Amount due</div><div style="font-size:24px;font-weight:800">${fmt(c.total)}</div>
-          <div class="inv-muted">Due ${fmtDate(inv.dueDate)}</div></div>
+        <div style="text-align:right"><div class="inv-label">${LB.amount}</div><div style="font-size:24px;font-weight:800">${fmt(c.total)}</div>
+          ${LB.due && inv.dueDate ? `<div class="inv-muted">${LB.due} ${fmtDate(inv.dueDate)}</div>` : ""}</div>
       </div>
       <table class="inv-table">
         <thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead>
@@ -208,6 +225,7 @@
         <div><span class="inv-muted">Subtotal</span><span>${fmt(c.subtotal)}</span></div>
         ${c.discount ? `<div><span class="inv-muted">Discount${inv.discountType === "pct" ? ` (${esc(inv.discount)}%)` : ""}</span><span>−${fmt(c.discount)}</span></div>` : ""}
         ${num(inv.taxRate) ? `<div><span class="inv-muted">${esc(inv.taxLabel || "Tax")} (${esc(inv.taxRate)}%)</span><span>${fmt(c.tax)}</span></div>` : ""}
+        ${num(inv.tax2Rate) ? `<div><span class="inv-muted">${esc(inv.tax2Label || "Tax 2")} (${esc(inv.tax2Rate)}%)</span><span>${fmt(c.tax2)}</span></div>` : ""}
         <div class="total"><span>Total (${esc(inv.currency)})</span><span>${fmt(c.total)}</span></div>
       </div>
       ${(inv.payment || inv.notes) ? `<div class="inv-notes">
@@ -220,6 +238,7 @@
       <div><span>Subtotal</span><span>${fmt(c.subtotal)}</span></div>
       ${c.discount ? `<div><span>Discount</span><span>−${fmt(c.discount)}</span></div>` : ""}
       ${num(inv.taxRate) ? `<div><span>${esc(inv.taxLabel || "Tax")}</span><span>${fmt(c.tax)}</span></div>` : ""}
+      ${num(inv.tax2Rate) ? `<div><span>${esc(inv.tax2Label || "Tax 2")}</span><span>${fmt(c.tax2)}</span></div>` : ""}
       <div class="grand"><span>Total</span><span>${fmt(c.total)}</span></div>`;
     fitPreview();
   }
@@ -423,7 +442,7 @@
       inv = blankInvoice();
     }
     if (P.currency) { inv.currency = P.currency; }
-    ["docTitle", "taxLabel", "taxRate", "notes", "payment"].forEach(k => { if (P[k] != null) inv[k] = P[k]; });
+    ["docTitle", "taxLabel", "taxRate", "tax2Label", "tax2Rate", "notes", "payment"].forEach(k => { if (P[k] != null) inv[k] = P[k]; });
     if (P.dueDays != null) inv.dueDate = addDays(inv.issueDate, P.dueDays);
     if (P.items) inv.items = P.items.map(([desc, qty, rate]) => ({ id: uid(), desc, qty, rate }));
     save(K.draft, inv);

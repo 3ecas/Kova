@@ -13,7 +13,7 @@ const window = {}; eval(read("config.js")); // eslint-disable-line no-eval
 const SITE = window.KOVA_CONFIG.brand.siteUrl.replace(/\/?$/, "/");
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const LOCALE = { USD: "en-US", GBP: "en-GB", EUR: "en-IE", AUD: "en-AU", CAD: "en-CA" };
+const LOCALE = { USD: "en-US", GBP: "en-GB", EUR: "en-IE", AUD: "en-AU", CAD: "en-CA", NZD: "en-NZ", INR: "en-IN", SGD: "en-SG" };
 const money = (n, cur) => new Intl.NumberFormat(LOCALE[cur] || "en-US", { style: "currency", currency: cur }).format(n);
 const TICK = '<svg class="check" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 111.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"/></svg>';
 
@@ -82,6 +82,7 @@ function mock(p) {
   const lines = pr.items.map(([d, q, r]) => ({ d, q, amt: Math.round(q * r * 100) / 100 }));
   const sub = lines.reduce((a, l) => a + l.amt, 0);
   const rate = Number(pr.taxRate) || 0, tax = Math.round(sub * rate) / 100;
+  const rate2 = Number(pr.tax2Rate) || 0, tax2 = Math.round(sub * rate2) / 100;
   const shown = lines.slice(0, 3);
   return `<div class="mock" aria-label="Example ${esc(p.name)} invoice">
       <div class="mock-top">
@@ -92,7 +93,8 @@ function mock(p) {
         ${shown.map(l => `<tr><td>${esc(l.d)}</td><td class="r">${l.q}</td><td class="r">${money(l.amt, cur)}</td></tr>`).join("")}
       </tbody></table>
       ${rate ? `<div style="display:flex;justify-content:space-between" class="muted"><span>${esc(pr.taxLabel)} (${rate}%)</span><span>${money(tax, cur)}</span></div>` : ""}
-      <div class="mock-total"><span>Total</span><span>${money(sub + tax, cur)}</span></div>
+      ${rate2 ? `<div style="display:flex;justify-content:space-between" class="muted"><span>${esc(pr.tax2Label)} (${rate2}%)</span><span>${money(tax2, cur)}</span></div>` : ""}
+      <div class="mock-total"><span>Total</span><span>${money(sub + tax + tax2, cur)}</span></div>
       <div class="mock-badge">${TICK.replace('class="check"', 'class="check" style="color:#a5f3c4"')}Free · no sign-up</div>
     </div>`;
 }
