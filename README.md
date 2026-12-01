@@ -28,7 +28,7 @@ src/                          ← everything you edit
 │   ├── base.html             the <html>/<head> shell that wraps every page
 │   └── template-page.html    layout for the 50 template & guide pages
 ├── partials/                 ← shared HTML snippets, included with {{> name}}
-│   ├── nav.html, footer.html
+│   ├── nav.html, footer.html, ad-unit.html
 │   ├── invoice-sheet.html    the A4 invoice document (preview + PDF)
 │   ├── mock-invoice.html, tcard.html
 │   └── icons/                small SVG icons
@@ -44,12 +44,12 @@ src/                          ← everything you edit
 │   ├── site.js               entry point for public pages
 │   ├── editor.js             entry point for the editor
 │   ├── lib/                  dom.js, format.js, storage.js (generic helpers)
-│   ├── ui/                   nav, toast, analytics
+│   ├── ui/                   nav, toast, analytics, ads
 │   ├── editor/               one module per editor feature: state, calc, form, items, logo,
-│   │                         preview, pdf, history, clients, brand, ads, presets, main
+│   │                         preview, pdf, history, clients, brand, presets, main
 │   └── data/                 currencies, colours (+ presets.js, generated)
 ├── img/                      logo + favicon
-├── seo/                      sitemap.xml + robots.txt templates
+├── seo/                      sitemap.xml, robots.txt and ads.txt templates
 └── static/                   copied to the site root as-is (vendor/html2pdf.bundle.min.js, .nojekyll)
 
 tools/
@@ -97,7 +97,12 @@ All user data lives in the browser's `localStorage`. Nothing is sent to a server
 
 ## Ads
 
-Kova earns money from Google AdSense on the website (never on invoices). After AdSense approves the site, set `ads.enabled: true` and fill in `adsenseClient` and `adsenseSlot` in `src/config.js`, then push. Until then, no ad space is shown. Before enabling ads for EU/UK visitors, set up a Google-certified consent banner (AdSense → Privacy & messaging).
+Kova earns money from Google AdSense on the website (never on invoices). Set up in `src/config.js`:
+
+- `ads.publisherId` (already set): every page loads the AdSense code, and `ads.txt` is generated with your ID. AdSense needs both to review and approve the site. **Auto ads** are switched on inside AdSense, not in the code.
+- `ads.slots` (optional): to place ads in fixed spots, create display ad units in AdSense (Ads → By ad unit) and paste their IDs: `editor` (under the editor form), `article` (after each template/guide article), `sidebar` (template/guide sidebar). Empty means no fixed ad there.
+
+AdSense only accepts sites on your own domain (not `*.github.io`), and `ads.txt` must be at the domain root, so set up the custom domain first. For EU/UK visitors, turn on Google's consent message in AdSense (Privacy & messaging → European regulations).
 
 ## Custom domain
 

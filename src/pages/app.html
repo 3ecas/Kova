@@ -131,11 +131,7 @@
       </div>
     </div>
 
-    <div class="ad-slot" id="adSlot" hidden>
-      <div class="ad-box" id="adBox">
-        <div class="ad-label">Advertisement</div>
-      </div>
-    </div>
+    {{#adsense.slots.editor}}<div class="ad-slot">{{> ad-unit}}</div>{{/adsense.slots.editor}}
   </div>
 
   <!-- ============ LIVE PREVIEW ============ -->

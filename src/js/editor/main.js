@@ -11,7 +11,6 @@ import { initPdf } from "./pdf.js";
 import { initHistory, upsertHistory } from "./history.js";
 import { initClients, renderClients } from "./clients.js";
 import { initBrand, renderSwatches } from "./brand.js";
-import { renderAds } from "./ads.js";
 import { applyPreset } from "./presets.js";
 
 /* Autosave: "Saving…" while typing, then store the draft. */
@@ -61,7 +60,6 @@ export function initEditor() {
   syncForm();
   renderClients();
   renderSwatches();
-  renderAds();
   renderPreview();
   saveDraft();
 

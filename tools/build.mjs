@@ -58,8 +58,10 @@ const bySlug = slug => {
 };
 
 // ---------------------------------------------------------------- data for every page
+const PUBLISHER_ID = (CONFIG.ads && CONFIG.ads.publisherId) || "";
 const GLOBAL = {
   config: CONFIG,
+  adsense: PUBLISHER_ID ? { publisherId: PUBLISHER_ID, client: "ca-" + PUBLISHER_ID, slots: CONFIG.ads.slots || {} } : null,
   site: { url: SITE },
   year: new Date().getFullYear(),
   groups: content.groups,
@@ -198,5 +200,6 @@ const lastmod = new Date().toISOString().slice(0, 10);
 sitemap.sort((a, b) => b.priority - a.priority);
 write("sitemap.xml", render(read(path.join(SRC, "seo", "sitemap.xml")), { urls: sitemap, lastmod }));
 write("robots.txt", render(read(path.join(SRC, "seo", "robots.txt")), GLOBAL));
+if (PUBLISHER_ID) write("ads.txt", render(read(path.join(SRC, "seo", "ads.txt")), GLOBAL));
 
 console.log(`Built ${sitemap.length} pages (${content.pages.length} templates) for ${SITE} → dist/`);

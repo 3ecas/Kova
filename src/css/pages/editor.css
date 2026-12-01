@@ -70,10 +70,8 @@ input[type=date].input { min-height: 46px; }
 .swatches input[type=color] { width: 32px; height: 32px; border: 0; padding: 0; background: none; cursor: pointer; }
 
 /* ---- Ad slot ---- */
-.ad-slot { border: 1px dashed var(--line-2); border-radius: var(--radius); padding: 16px; text-align: center; background: #fff; min-height: 90px; display: grid; place-items: center; }
-.ad-box { width: 100%; }
-.ad-box ins { display: block; }
-.ad-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+.ad-slot { border: 1px dashed var(--line-2); border-radius: var(--radius); padding: 16px; background: #fff; }
+.ad-slot .ad-unit { margin: 0; }
 
 /* ---- Live preview ---- */
 .preview-wrap { position: sticky; top: 84px; min-width: 0; }

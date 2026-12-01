@@ -24,6 +24,8 @@
       {{{html}}}
       {{/tpl.sections}}
 
+      {{#adsense.slots.article}}{{> ad-unit}}{{/adsense.slots.article}}
+
       <h2>Frequently asked questions</h2>
       <div class="faq flush">
         {{#tpl.faq}}<details><summary>{{q}}</summary><p>{{a}}</p></details>
@@ -36,6 +38,7 @@
         <p>Opens the editor pre-filled with this template: sample items, currency and tax. Change anything, then download your PDF.</p>
         <a class="btn btn-primary btn-block" href="{{appUrl}}">{{tpl.cta}}</a>
       </div>
+      {{#adsense.slots.sidebar}}{{> ad-unit}}{{/adsense.slots.sidebar}}
       <div class="side-card">
         <h3>More templates</h3>
         <ul>{{#sideLinks}}<li><a href="{{base}}{{slug}}/">{{name}}</a></li>{{/sideLinks}}<li><a href="{{base}}templates/">All templates →</a></li></ul>

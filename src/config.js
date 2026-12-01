@@ -14,12 +14,19 @@ const CONFIG = {
   },
 
   /* ---- Ads (Google AdSense) --------------------------------------
-     After AdSense approves the site, set enabled: true and paste your
-     publisher ID and ad slot ID. Until then no ad space is shown.     */
+     publisherId: your AdSense publisher ID (the same for all your sites).
+       With it set, every page loads the AdSense code (needed for Google's
+       review, and it runs Auto ads, which you switch on inside AdSense)
+       and ads.txt is generated.
+     slots: optional ad units (AdSense → Ads → By ad unit → Display ads).
+       Paste a unit's ID to place an ad there; leave empty to rely on Auto ads. */
   ads: {
-    enabled: false,
-    adsenseClient: "",   // e.g. ca-pub-1234567890123456
-    adsenseSlot: ""      // e.g. 1234567890
+    publisherId: "pub-7211056990644207",
+    slots: {
+      editor: "",    // invoice editor, under the form
+      article: "",   // template & guide pages, after the article
+      sidebar: ""    // template & guide pages, in the sidebar
+    }
   },
 
   /* ---- Analytics (optional, privacy-friendly) ---------------------- */

@@ -75,7 +75,7 @@ export function createRenderer(partials = {}) {
           const v = lookup(contexts, node.key);
           if (isEmpty(v)) break;
           if (Array.isArray(v)) for (const item of v) out += renderNodes(node.children, [...contexts, item], name);
-          else out += renderNodes(node.children, typeof v === "object" ? [...contexts, v] : contexts, name);
+          else out += renderNodes(node.children, [...contexts, v], name);
           break;
         }
         case "inverted": if (isEmpty(lookup(contexts, node.key))) out += renderNodes(node.children, contexts, name); break;
